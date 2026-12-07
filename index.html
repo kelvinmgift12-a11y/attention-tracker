@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <h1>Attention Tracker</h1>
+    <p class="sub">Your webcam checks if you are facing the screen.Video never leaves this page.</p>
+
+    <div class="grid">
+        <div>
+            <div class="cam" id="cam">
+                <video id="video" playsinline muted></video>
+                <canvas class="ov" id="ov"></canvas>
+                <div class="idle" id="idle">Press Start and allow camera access.</div>
+            </div>
+            <div class="row">
+                <button id="start">Start session</button>
+                <button id="stop" class="ghost" disabled></button>
+                <button id="reset" class="ghost">Reset stats</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="status" id="status">Not running</p>
+            <div class="stats">
+                <div class="stat"><b id="pct">0%</b><span>Focus score</span></div>
+                <div class="stat"><b id="streak">0:00</b><span>Current streak</span></div>
+                <div class="stat"><b id="best">0:00</b><span>Best streak</span></div>
+                <div class="stat"><b id="drops">0</b><span>Times you drifted</span></div>
+            </div>
+            <div class="stat" style="margin-top:14px"><b id="pomo">25:00</b><span id="pomoLabel">Focus time left</span></div>
+            <label>Focus minutes <input type="number" id="focusMin" value="25" min="1" max="90"></label>
+            <label>Break minutes <input type="number" id="breakMin" value="5" min="1" max="30"></label>
+            <label><input type="checkbox" id="sound" checked> Sound alerts</label>
+            <label>Head turn tolerance
+                <input type="range" id="yawTol" min="0.08" max="0.3" step="0.01" value="0.16">
+            </label>
+            <label>Seconds before it counts as a drift
+                <input type="range" id="delay" min="0.5" max="5" step="0.5" value="1.5">
+            </label>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+        <strong>Session timeline</strong>
+        <canvas id="tl" width="860" height="36"></canvas>
+    </div>
+    <div class="card" style="margin-top:16px">
+        <strong>Today</strong>
+        <p id="today">No sessions today yet.</p>
+    </div>
+    <div class="card" style="margin-top: 16px;">
+        <strong>Focus score, last 10 sessions</strong>
+        <canvas id="chart" width="860" height="160"></canvas>
+    </div>
+    <div class="card" style="margin-top:16px">
+        <strong>Past sessions</strong>
+        <ul id="history"></ul>
+        <button id="clear" class="ghost">Clear History</button>
+    </div>
+</main>
+<script type="module" src="script.js"></script>
+</body>
+</html>
