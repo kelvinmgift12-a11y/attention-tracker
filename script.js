@@ -119,7 +119,7 @@ function drawChart() {
     const x = gap + i * (w + gap), y = c.height - 20 - h;
     ctx.fillStyle = s.pct >= 80 ? "#1f8a70" : s.pct >= 50 ? "#e0a526" : "#d1495b";
     ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = "#14212b";
+    ctx.fillStyle = "#cfeff5";
     ctx.font = "14px Georgia";
     ctx.textAlign = "center";
     ctx.fillText(s.pct + "%", x + w / 2, y - 4);
